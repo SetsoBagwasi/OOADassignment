@@ -1,0 +1,2 @@
+public enum TransactionType{DEPOSIT,WITHDRAWAL,INTEREST}
+public enum Role {CUSTOMER, TELLER, ADMINISTRATOR}

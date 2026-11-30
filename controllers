@@ -1,0 +1,34 @@
+public class LoginController {
+    satic final MAX_Failed_Attempts=3;
+    private final UserDAO users;
+    private final Session session;
+     public LoginController(UserDAO users,  Session session){
+        this.users = users;
+        this.sessions = session;
+     }
+     //checks the credentials are correct// 
+     public User login(String username, String password) {
+        if (username == null || username.isBlank() || password == null || password.isEmpty()) {
+            throw new BankException("Enter your username and password.");
+        }
+        String name = username.trim();
+        if (failedAttempts.getOrDefault(key, 0) >= MAX_FAILED_ATTEMPTS) {
+            throw new BankException("Too many failed attempts. This user is locked until the application restarts.");
+        }
+        Optional<User> found = users.findByUsername(name);
+        if (found.isPresent() && found.get().login(password)) {
+            failedAttempts.remove(key);
+            session.start(found.get());
+            return found.get();
+        }
+        failedAttempts.merge(key, 1, Integer::sum);
+        throw new BankException("Invalid username or password.");
+    }
+
+    public void logout() {
+        session.end();
+    }
+
+    public Session getSession() {
+
+}

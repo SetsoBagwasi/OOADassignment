@@ -1,0 +1,21 @@
+public class SavingsAccount extends Accountimplemnts InterestBearing{
+   // savings account; deposits only and pays interest of 0.05% per month.
+
+    private static final BigDecimal INTEREST_RATE = new BigDecimal("0.0005");
+    public SavingsAccount(Customer owner, String branch){
+        super(owner, branch);
+    }
+    //opening of account and deposit
+    public SavingsAccount(Customer owner, String branch ,BigDecimal openingDeposit) {
+ deposit(openingDeposit,"Opening deposit");
+    }
+    private SavingsAccount(Customer owner, String branch, String accountNumber, LocalDate openDate,BigDecimal balance, List<Transaction>history){
+        super(owner,branch, accountNumber, openDate, balance, history);
+    }
+    //Rebuilds a savings account
+     private SavingsAccount restore(Customer owner, String branch, String accountNumber, LocalDate openDate,BigDecimal balance, List<Transaction>history){
+        super(owner,branch, accountNumber, openDate, balance, history);
+    }
+    
+
+}

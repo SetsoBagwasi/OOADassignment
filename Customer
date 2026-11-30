@@ -1,0 +1,64 @@
+public class Customer{
+    private final int customerId;
+    private String firstName;
+    private String surname;
+    private String address;
+    private String phone;
+    Private String email;
+    private final Stringid Number;
+    private final List<Account> accounts = new ArrayList();
+ public Customer (int customerId, String firstName,String surname,String address,string phone, string email, String idNumber ){
+this.customerId = customerId;
+this.firstName = firstName;
+this.surname = surname;
+this. address = address;
+this.email = email;
+this.idNumber = idNumber;
+ }
+ public void addAccount(Account account){
+    if (account==null){
+        throw new IllegalargumentException("Account mustnot be null");
+}
+if(account.getOwner()!= this){
+    thow new IllegalArgumentException("Account is held by a different customer");
+}
+if (!account.counts(account)){
+    accounts.add(account);
+}
+// A view of the accounts this customer holds.//
+public List<Account> getAccounts(){
+    return collections.(accounts);
+}
+public String getFullName(){
+    return firstName + " " + surname;
+}
+public int getCustomerId(){
+    return customerId;
+}
+public String getFirstName(){
+    return firstName;
+}
+public getSurname(){
+    return surname;
+}
+public String getAddress(){
+    return address;
+}
+//Contact details can  bechanged//
+public void updateContactDetails(String address, String phone, String email){
+    this.address = address;
+    this.phone = phone;
+    this.email = email;
+}
+public String getPhone(){
+    return phone;
+}
+public String getEmail(){
+return email;
+}
+public String getIdNumber(){
+    return idNumber;
+}
+
+ }
+}
