@@ -4,19 +4,17 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Cheque account: for employed customers, used for salary credits. Deposits and
- * withdrawals of any amount. Employer name and address are required.
- */
+
+ //Cheque account,Deposits and withdrawals of any amount. Employer name and address are required.//
+ 
 public class ChequeAccount extends Account implements Withdrawable {
 
     private final String employerName;
     private final String employerAddress;
 
-    /**
-     * @throws IllegalArgumentException if the employer name or address is missing;
-     *         the check runs before the account is created, so nothing is attached to the customer
-     */
+    
+      @throws IllegalArgumentException 
+     
     public ChequeAccount(Customer owner, String branch, String employerName, String employerAddress) {
         super(checkEmployer(owner, employerName, employerAddress), branch);
         this.employerName = employerName.trim();
@@ -31,7 +29,7 @@ public class ChequeAccount extends Account implements Withdrawable {
         this.employerAddress = requireText(employerAddress, "Employer address");
     }
 
-    /** Rebuilds a Cheque account read back from the database. */
+    // Rebuilds a Cheque account read back from the database.//
     public static ChequeAccount restore(Customer owner, String branch, String accountNumber,
                                         LocalDate openDate, BigDecimal balance, List<Transaction> history,
                                         String employerName, String employerAddress) {

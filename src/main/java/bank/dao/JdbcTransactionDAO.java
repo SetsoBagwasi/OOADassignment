@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/** JDBC implementation of the transaction history queries. */
+// JDBC implementation of the transaction history.//
 public class JdbcTransactionDAO implements TransactionDAO {
 
     private final Database db;

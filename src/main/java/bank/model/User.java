@@ -6,11 +6,8 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.HexFormat;
 
-/**
- * A person who can log in. The password is never stored: only a random salt and
- * the SHA-256 hash of salt + password are kept.
- * Customers have a linked Customer record; tellers and administrators do not.
- */
+
+ // A person who can log in.//
 public class User {
 
     private final String username;
@@ -47,22 +44,24 @@ public class User {
         this.passwordHash = passwordHash;
     }
 
-    /** Rebuilds a user read back from the database, keeping the stored salt and hash. */
+    // Rebuilds a user read back from the database//
     public static User restore(String username, String salt, String passwordHash, Role role, Customer customer) {
         return new User(username, role, customer, salt, passwordHash);
     }
 
-    /** The random salt, stored with the hash so the password can be checked later. */
+    // stored with hash so it can be checked later
+
     public String getSalt() {
         return salt;
     }
 
-    /** The salted SHA-256 hash of the password. The password itself is never available. */
+    
     public String getPasswordHash() {
         return passwordHash;
     }
 
-    /** @return true if the password matches the stored hash */
+    // @return true if the password matches //
+
     public boolean login(String password) {
         if (password == null) {
             return false;
@@ -80,7 +79,7 @@ public class User {
         return role;
     }
 
-    /** The linked customer, or null for staff users. */
+    // The linked customer to user and password authentication//
     public Customer getCustomer() {
         return customer;
     }

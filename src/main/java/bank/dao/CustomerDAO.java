@@ -5,26 +5,26 @@ import bank.model.Customer;
 import java.util.List;
 import java.util.Optional;
 
-/** Create, read, update and delete operations for customers. */
+// Create operations for customer//
 public interface CustomerDAO {
 
-    /** The next unused customer id. */
+
     int nextId();
 
-    /** Saves a new customer. */
+    // Saves a new customer//
     void create(Customer customer);
 
-    /** Finds a customer, with all of their accounts loaded. */
+    // Finds a customer//
     Optional<Customer> findById(int customerId);
 
     Optional<Customer> findByIdNumber(String idNumber);
 
-    /** All customers, ordered by surname then first name. */
+    //  customers ordered by surname //
     List<Customer> findAll();
 
-    /** Saves changed contact details (address, phone, email). */
+    // Saves changed contact details//
     void update(Customer customer);
 
-    /** Deletes a customer. Fails if the customer still has accounts or a login. */
+    //deletes a customer//
     void delete(int customerId);
 }

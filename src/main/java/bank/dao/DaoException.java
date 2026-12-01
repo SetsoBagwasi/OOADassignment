@@ -1,6 +1,6 @@
 package bank.dao;
 
-/** Thrown when the database cannot complete an operation. Wraps the underlying SQLException. */
+//Thrown when the database cannot complete an operation //
 public class DaoException extends RuntimeException {
 
     public DaoException(String message) {

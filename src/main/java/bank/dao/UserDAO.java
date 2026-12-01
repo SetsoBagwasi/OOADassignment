@@ -5,17 +5,17 @@ import bank.model.User;
 import java.util.List;
 import java.util.Optional;
 
-/** Create, read, update and delete operations for login users. */
+// Creates operations for users//
 public interface UserDAO {
 
     void create(User user);
 
-    /** Finds a user by username (not case sensitive). */
+    // Finds a user by username//
     Optional<User> findByUsername(String username);
 
     List<User> findAll();
 
-    /** Replaces the stored salt, hash and role of an existing user. */
+    // Replaces user with respective role//
     void update(User user);
 
     void delete(String username);

@@ -10,20 +10,12 @@ import bank.model.User;
 
 import java.math.BigDecimal;
 
-/**
- * Fills an empty database with demonstration records: 2 staff logins, 10 customers
- * (with 15 accounts and their transactions) and 3 customer logins.
- * The assignment asks for 10 sample records at the final presentation.
- *
- * <p>Demo logins: admin / admin123, teller / teller123, thabo / password1,
- * neo / password2, lesedi / password3.
- */
 public final class SampleData {
 
     private SampleData() {
     }
 
-    /** Adds the demonstration records only if there are no customers yet. Returns true if it added them. */
+    // Adds the demonstration records only if there are no customers yet. Returns true if it added them.//
     public static boolean seedIfEmpty(CustomerDAO customers, AccountDAO accounts, UserDAO users) {
         if (!customers.findAll().isEmpty()) {
             return false;
@@ -72,7 +64,7 @@ public final class SampleData {
         return true;
     }
 
-    /** Creates the user unless that username already exists. */
+    // Creates the user//
     private static void addUser(UserDAO users, User user) {
         if (users.findByUsername(user.getUsername()).isEmpty()) {
             users.create(user);

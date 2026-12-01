@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** JDBC implementation of the customer queries. */
+//JDBC implementation of the customer queries//
 public class JdbcCustomerDAO implements CustomerDAO {
 
     private final Database db;

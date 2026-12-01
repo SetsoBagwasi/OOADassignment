@@ -8,13 +8,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Common data and behaviour of every bank account.
- *
- * <p>Abstract, so only Savings, Investment and Cheque accounts can be created.
- * Fields are private: the balance changes only through deposit() and the
- * protected credit/debit helpers, which validate every amount and record a Transaction.
- */
+ 
 public abstract class Account {
 
     private static final AtomicInteger SEQUENCE = new AtomicInteger(1000);
@@ -26,11 +20,10 @@ public abstract class Account {
     private final Customer owner;
     private final List<Transaction> transactions = new ArrayList<>();
 
-    /**
-     * Opens an account for an existing customer.
-     *
-     * @throws IllegalArgumentException if there is no customer or the branch is blank
-     */
+    
+     //Opens an account.//
+      @throws IllegalArgumentException 
+     
     protected Account(Customer owner, String branch) {
         if (owner == null) {
             throw new IllegalArgumentException("An account must be held by a customer.");
@@ -45,11 +38,7 @@ public abstract class Account {
         owner.addAccount(this);
     }
 
-    /**
-     * Rebuilds an account that was read back from the database. Keeps the stored
-     * account number, date, balance and history, and moves the number generator past
-     * the stored number so new accounts never reuse it.
-     */
+    
     protected Account(Customer owner, String branch, String accountNumber, LocalDate openDate,
                       BigDecimal balance, List<Transaction> history) {
         if (owner == null) {
@@ -80,7 +69,7 @@ public abstract class Account {
         deposit(amount, "");
     }
 
-    /** Overload of deposit() that stores a short note (for example "Salary") with the transaction. */
+    // Overload of deposit() that stores a short note//
     public void deposit(BigDecimal amount, String note) {
         applyCredit(TransactionType.DEPOSIT, amount, note);
     }
@@ -89,10 +78,10 @@ public abstract class Account {
         return balance;
     }
 
-    /** The account type shown to users, for example "Savings". Each subclass supplies its own. */
+    // The account type shown to users//
     public abstract String getAccountType();
 
-    /** The transactions on this account, oldest first. The list cannot be modified. */
+    // the transactions on this account, oldest first//
     public List<Transaction> getTransactions() {
         return Collections.unmodifiableList(transactions);
     }
@@ -113,18 +102,17 @@ public abstract class Account {
         return owner;
     }
 
-    /** Adds a positive amount to the balance and records the transaction. */
+    // adds amount and records that transaction//
     protected final void applyCredit(TransactionType type, BigDecimal amount, String note) {
         BigDecimal value = toMoney(amount);
         balance = balance.add(value);
         transactions.add(new Transaction(type, value, balance, note));
     }
 
-    /**
-     * Removes a positive amount from the balance and records the transaction.
-     *
-     * @return false, with nothing changed, if the balance is too low
-     */
+    
+    
+     // @return false, when nothing changed//
+     
     protected final boolean applyDebit(BigDecimal amount, String note) {
         BigDecimal value = toMoney(amount);
         if (value.compareTo(balance) > 0) {
@@ -135,7 +123,7 @@ public abstract class Account {
         return true;
     }
 
-    /** Checks the amount is positive and rounds it to 2 decimal places (BWP thebe). */
+    //Checks the amount is positive and rounds it to 2 decimal places (BWP thebe).//
     private static BigDecimal toMoney(BigDecimal amount) {
         if (amount == null || amount.signum() <= 0) {
             throw new IllegalArgumentException("Amount must be greater than zero.");
@@ -147,7 +135,6 @@ public abstract class Account {
         return value;
     }
 
-    /** Helper for subclass constructors: returns the text if it is not blank, else throws. */
     protected static String requireText(String value, String field) {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(field + " is required.");

@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** JDBC implementation of the login user queries. Only the salted hash is stored, never the password. */
+// JDBC implementation of the login user queries //
 public class JdbcUserDAO implements UserDAO {
 
     private final Database db;

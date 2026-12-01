@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** A person or organisation that holds one or more accounts with the bank. */
+// A person or organisation that holds one or more accounts with the bank. //
 public class Customer {
 
     private final int customerId;
@@ -34,11 +34,8 @@ public class Customer {
         return value.trim();
     }
 
-    /**
-     * Adds an account to this customer. Called by the Account constructor, so an
-     * account is always attached to the customer that holds it. Adding the same
-     * account twice has no effect.
-     */
+    
+
     public void addAccount(Account account) {
         if (account == null) {
             throw new IllegalArgumentException("Account must not be null.");
@@ -51,7 +48,7 @@ public class Customer {
         }
     }
 
-    /** A read-only view of the accounts this customer holds. */
+    // A read-only view of the accounts a customer holds//
     public List<Account> getAccounts() {
         return Collections.unmodifiableList(accounts);
     }
@@ -76,7 +73,7 @@ public class Customer {
         return address;
     }
 
-    /** Contact details can change; the ID number and customer id cannot. */
+    // Contact details can change//
     public void updateContactDetails(String address, String phone, String email) {
         this.address = requireText(address, "Address");
         this.phone = requireText(phone, "Phone");

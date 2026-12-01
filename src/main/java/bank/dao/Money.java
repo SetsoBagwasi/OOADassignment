@@ -3,7 +3,7 @@ package bank.dao;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** Converts between BigDecimal pula amounts and the whole-thebe integers stored in the database. */
+// Converts between BigDecimal pula amounts and the whole-thebe integers stored in the database.//
 final class Money {
 
     private Money() {
