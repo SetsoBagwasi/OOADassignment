@@ -1,10 +1,4 @@
-/* CSE202 Banking System: database schema for Microsoft SQL Server (T-SQL)
-   Run this whole script once in SQL Server Management Studio (SSMS) or Azure Data Studio.
-   It is safe to run again: nothing is created twice.
 
-   Money is stored as whole thebe (BWP 1.00 = 100 thebe) in BIGINT columns, so balances are exact.
-   Dates and times are stored as ISO text (for example 2026-11-30 and 2026-11-30T09:00:00),
-   which is the format the Java code reads and writes. */
 
 IF DB_ID('BankingDB') IS NULL
     CREATE DATABASE BankingDB;
@@ -62,10 +56,4 @@ CREATE TABLE dbo.transactions (
 );
 GO
 
-IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'idx_accounts_customer')
-    CREATE INDEX idx_accounts_customer ON dbo.accounts (customer_id);
-GO
 
-IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'idx_transactions_account')
-    CREATE INDEX idx_transactions_account ON dbo.transactions (account_number);
-GO
