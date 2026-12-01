@@ -5,10 +5,10 @@ import bank.model.Account;
 import java.util.List;
 import java.util.Optional;
 
-/** Create, read, update and delete operations for accounts and their transactions. */
+// Create operations for accounts / /
 public interface AccountDAO {
 
-    /** Saves a new account and its transactions. The customer must already be saved. */
+    //Saves a new account and it history transactions//
     void create(Account account);
 
     Optional<Account> findByNumber(String accountNumber);
@@ -17,9 +17,9 @@ public interface AccountDAO {
 
     List<Account> findAll();
 
-    /** Saves the balance and any transactions that were added since the last save, all or nothing. */
+    // Saves the balance //
     void update(Account account);
 
-    /** Deletes an account together with its transactions. */
+    //deletes the account
     void delete(String accountNumber);
 }
