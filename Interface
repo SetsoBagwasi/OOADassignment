@@ -1,4 +1,0 @@
-public interface InterestBearing {BigDecimal calcInterest();void payINterest();
-    BigDecimal getInterestRate();
-}
-public interface Withdrawable{ boolean withdraw (BigDecimal amount);}

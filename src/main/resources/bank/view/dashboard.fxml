@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bank.view.DashboardController">
+   <top>
+      <Label fx:id="welcomeLabel" style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Welcome" BorderPane.alignment="CENTER_LEFT">
+         <BorderPane.margin><Insets bottom="12.0" left="16.0" right="16.0" top="16.0" /></BorderPane.margin>
+      </Label>
+   </top>
+   <left>
+      <VBox spacing="10.0">
+         <padding><Insets bottom="16.0" left="16.0" right="16.0" top="16.0" /></padding>
+         <children>
+            <Button fx:id="depositButton" onAction="#handleDeposit" prefWidth="140.0" text="Deposit" />
+            <Button fx:id="withdrawButton" onAction="#handleWithdraw" prefWidth="140.0" text="Withdraw" />
+            <Button fx:id="customersButton" onAction="#handleCustomers" prefWidth="140.0" text="Customers" />
+            <Button fx:id="logoutButton" onAction="#handleLogout" prefWidth="140.0" text="Log out" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <VBox spacing="12.0">
+         <padding><Insets bottom="16.0" left="8.0" right="16.0" top="16.0" /></padding>
+         <children>
+            <ComboBox fx:id="accountBox" onAction="#handleAccountChosen" prefWidth="300.0" promptText="Choose an account" />
+            <GridPane hgap="12.0" vgap="6.0">
+               <columnConstraints>
+                  <ColumnConstraints prefWidth="150.0" />
+                  <ColumnConstraints prefWidth="150.0" />
+                  <ColumnConstraints prefWidth="150.0" />
+               </columnConstraints>
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Account" />
+                  <Label style="-fx-font-weight: bold;" text="Type" GridPane.columnIndex="1" />
+                  <Label style="-fx-font-weight: bold;" text="Balance" GridPane.columnIndex="2" />
+                  <Label fx:id="accountNumberLabel" text="-" GridPane.rowIndex="1" />
+                  <Label fx:id="accountTypeLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label fx:id="balanceLabel" text="-" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+               </children>
+            </GridPane>
+            <Label text="Recent Transactions" />
+            <TableView fx:id="transactionsTable" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="dateColumn" prefWidth="170.0" text="Date" />
+                  <TableColumn fx:id="typeColumn" prefWidth="120.0" text="Type" />
+                  <TableColumn fx:id="amountColumn" prefWidth="130.0" text="Amount" />
+                  <TableColumn fx:id="balanceColumn" prefWidth="130.0" text="Balance" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
