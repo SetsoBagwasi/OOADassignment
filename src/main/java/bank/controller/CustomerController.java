@@ -9,7 +9,7 @@ import bank.model.User;
 
 import java.util.List;
 
-/** Registers customers, creates their logins and looks them up. Takes text from the views and validates it. */
+// registers customers//
 public class CustomerController {
 
     private final CustomerDAO customers;
@@ -22,7 +22,7 @@ public class CustomerController {
         this.session = session;
     }
 
-    /** Staff only. Rejects missing fields and an ID number that is already registered. */
+
     public Customer registerCustomer(String firstName, String surname, String address,
                                      String phone, String email, String idNumber) {
         session.requireStaff();
@@ -60,19 +60,19 @@ public class CustomerController {
         }
     }
 
-    /** Staff only. */
+
     public List<Customer> listCustomers() {
         session.requireStaff();
         return customers.findAll();
     }
 
-    /** Staff may look up anyone; a customer only themselves. */
+    
     public Customer getCustomer(int customerId) {
         session.requireCustomerAccess(customerId);
         return customers.findById(customerId).orElseThrow(() -> new BankException("Customer not found."));
     }
 
-    /** Changes address, phone and email. Staff may change anyone; a customer only themselves. */
+    //Changes attributes//
     public Customer updateContactDetails(int customerId, String address, String phone, String email) {
         session.requireCustomerAccess(customerId);
         Customer customer = customers.findById(customerId)

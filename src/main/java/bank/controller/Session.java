@@ -4,10 +4,7 @@ import bank.model.Account;
 import bank.model.Role;
 import bank.model.User;
 
-/**
- * Remembers who is logged in and decides what that person may do (role-based access).
- * The controllers ask the session before they act.
- */
+// decides roles then begins respectives operations//
 public class Session {
 
     private User user;
@@ -24,7 +21,8 @@ public class Session {
         return user != null;
     }
 
-    /** The logged-in user, or null if nobody is logged in. */
+    //  logged in user//
+
     public User getUser() {
         return user;
     }
@@ -57,7 +55,7 @@ public class Session {
         }
     }
 
-    /** Staff may act for any customer; a customer may act only for themselves. */
+
     public void requireCustomerAccess(int customerId) {
         requireLogin();
         if (isStaff()) {

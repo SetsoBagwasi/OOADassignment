@@ -131,7 +131,7 @@ public class JdbcAccountDAO implements AccountDAO {
         return all;
     }
 
-    /** Reads the customer's account rows and attaches the rebuilt accounts to the customer. */
+    
     void loadAccountsInto(Customer customer) {
         record Row(String number, String type, String branch, String openDate, long balance,
                    String employerName, String employerAddress) {

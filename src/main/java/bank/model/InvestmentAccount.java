@@ -5,19 +5,13 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Investment account: opens only with at least BWP 500.00, allows deposits and
- * withdrawals, and pays 5% interest per month.
- */
+
 public class InvestmentAccount extends Account implements InterestBearing, Withdrawable {
 
     private static final BigDecimal MIN_OPENING = new BigDecimal("500.00");
     private static final BigDecimal INTEREST_RATE = new BigDecimal("0.05");
 
-    /**
-     * @throws IllegalArgumentException if the opening deposit is below BWP 500.00;
-     *         the check runs before the account is created, so nothing is attached to the customer
-     */
+
     public InvestmentAccount(Customer owner, String branch, BigDecimal openingDeposit) {
         super(checkOpeningDeposit(owner, openingDeposit), branch);
         deposit(openingDeposit, "Opening deposit");
@@ -28,7 +22,7 @@ public class InvestmentAccount extends Account implements InterestBearing, Withd
         super(owner, branch, accountNumber, openDate, balance, history);
     }
 
-    /** Rebuilds an Investment account read back from the database (the opening rule is not re-checked). */
+    //rebuilds account from database//
     public static InvestmentAccount restore(Customer owner, String branch, String accountNumber,
                                             LocalDate openDate, BigDecimal balance, List<Transaction> history) {
         return new InvestmentAccount(owner, branch, accountNumber, openDate, balance, history);

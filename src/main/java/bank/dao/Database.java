@@ -14,13 +14,9 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.stream.Collectors;
 
-/**
- * Owns the single JDBC connection to the SQLite database and creates the tables
- * (from schema.sql) the first time it is opened. The DAO classes share one Database.
- */
+
 public class Database implements AutoCloseable {
 
-    /** A piece of JDBC work that runs inside one database transaction. */
     @FunctionalInterface
     public interface SqlWork {
         void run(Connection connection) throws SQLException;
@@ -30,18 +26,17 @@ public class Database implements AutoCloseable {
 
     private final boolean sqlite;
 
-    /** Connects with a URL only (SQLite). */
+
     public Database(String jdbcUrl) {
         this(jdbcUrl, null, null);
     }
 
-    /** Connects with a URL, user name and password (SQL Server). */
+    
     public Database(String jdbcUrl, String user, String password) {
         this.sqlite = jdbcUrl.startsWith("jdbc:sqlite:");
         this.connection = open(jdbcUrl, user, password);
         if (sqlite) {
-            // SQLite creates its own tables from schema.sql. For SQL Server the tables
-            // already exist: you created them with schema-mssql.sql in SSMS.
+        
             try (Statement statement = connection.createStatement()) {
                 statement.execute("PRAGMA foreign_keys = ON");
             } catch (SQLException e) {
@@ -51,10 +46,7 @@ public class Database implements AutoCloseable {
         }
     }
 
-    /**
-     * Reads database.properties from the folder the program runs in (keys: url, user, password).
-     * If the file is missing, a local SQLite file banking.db is used instead.
-     */
+    
     public static Database fromConfig() {
         Path file = Path.of("database.properties");
         if (!Files.exists(file)) {
@@ -73,12 +65,12 @@ public class Database implements AutoCloseable {
         return new Database(url.trim(), p.getProperty("user"), p.getProperty("password"));
     }
 
-    /** A database stored in a file, for example "banking.db". It is created if it does not exist. */
+    
     public static Database file(String path) {
         return new Database("jdbc:sqlite:" + path);
     }
 
-    /** A throw-away database that lives only while the application runs. Used by the tests. */
+
     public static Database inMemory() {
         return new Database("jdbc:sqlite::memory:");
     }
@@ -97,10 +89,7 @@ public class Database implements AutoCloseable {
         return connection;
     }
 
-    /**
-     * Runs the work as one all-or-nothing transaction: it is committed if the work
-     * finishes, and rolled back if the work throws, so a failure never leaves a half-saved change.
-     */
+
     public void inTransaction(SqlWork work) {
         try {
             boolean previous = connection.getAutoCommit();

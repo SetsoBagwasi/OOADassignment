@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
-/** Handles login and logout. Three wrong passwords in a row lock that username until restart. */
+// Login//
 public class LoginController {
 
     static final int MAX_FAILED_ATTEMPTS = 3;
@@ -22,12 +22,6 @@ public class LoginController {
         this.session = session;
     }
 
-    /**
-     * Checks the credentials and starts the session.
-     *
-     * @throws BankException with one generic message for a wrong username or password,
-     *         so the screen never reveals which of the two was wrong
-     */
     public User login(String username, String password) {
         if (username == null || username.isBlank() || password == null || password.isEmpty()) {
             throw new BankException("Enter your username and password.");

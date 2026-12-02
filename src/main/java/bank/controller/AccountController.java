@@ -17,11 +17,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Sits between the account screens and the domain model. It turns the text the user typed
- * into validated values, checks permissions, calls the model, saves through the DAO and
- * turns every problem into a BankException with a clear message.
- */
+
 public class AccountController {
 
     private final CustomerDAO customers;

@@ -60,7 +60,7 @@ public class User {
         return passwordHash;
     }
 
-    // @return true if the password matches //
+    // session starts if the password matches //
 
     public boolean login(String password) {
         if (password == null) {

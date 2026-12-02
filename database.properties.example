@@ -1,5 +1,4 @@
-# Put this file in the folder you run the program from (the project folder, next to pom.xml).
-# Change user and password to your own SQL Server login. Never share a file with a real password.
+
 url=jdbc:sqlserver://localhost:1433;databaseName=BankingDB;encrypt=true;trustServerCertificate=true
 user=sa
-password=YourPasswordHere
+password=904575u384
