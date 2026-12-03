@@ -1,7 +1,5 @@
-/* CSE202 Banking System: sample data for Microsoft SQL Server (T-SQL)
-   Run schema-mssql.sql first, then run this whole script in SSMS.
-   10 customers, 15 accounts, 15 transactions and 5 logins (every password is 123456).
-   Safe to run more than once: rows that already exist are skipped. */
+//10 customers, 15 accounts, 15 transactions and 5 logins (every password is 123456).
+   Safe to run more than once: rows that already exist are skipped. //
 
 USE BankingDB;
 GO
