@@ -13,7 +13,7 @@ public class ChequeAccount extends Account implements Withdrawable {
     private final String employerAddress;
 
     
-      @throws IllegalArgumentException 
+     // Throws IllegalArgumentException if the employer details are missing.
      
     public ChequeAccount(Customer owner, String branch, String employerName, String employerAddress) {
         super(checkEmployer(owner, employerName, employerAddress), branch);

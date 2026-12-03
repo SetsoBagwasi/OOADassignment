@@ -21,8 +21,7 @@ public abstract class Account {
     private final List<Transaction> transactions = new ArrayList<>();
 
     
-     //Opens an account.//
-      @throws IllegalArgumentException 
+     // Opens an account and throws IllegalArgumentException if no customer is given.//
      
     protected Account(Customer owner, String branch) {
         if (owner == null) {

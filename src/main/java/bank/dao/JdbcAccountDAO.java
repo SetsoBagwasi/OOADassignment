@@ -19,8 +19,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
-//JDBC implementation of the account queries. Accounts are always loaded together with
- their customer. //
+//JDBC implementation of the account queries. Accounts are always loaded together with their customer //
 
 public class JdbcAccountDAO implements AccountDAO {
 
