@@ -26,7 +26,7 @@ public class JdbcTransactionDAO implements TransactionDAO {
         db.inTransaction(connection -> insertInTransaction(connection, accountNumber, transaction));
     }
 
-    /** Inserts using a connection that is already inside a transaction. Already saved rows are skipped. */
+    //Inserts new records//
     void insertInTransaction(Connection connection, String accountNumber, Transaction transaction)
             throws SQLException {
         if (transaction.isSaved()) {
