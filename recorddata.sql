@@ -1,5 +1,4 @@
-//10 customers, 15 accounts, 15 transactions and 5 logins (every password is 123456).
-   Safe to run more than once: rows that already exist are skipped. //
+
 
 USE BankingDB;
 GO
@@ -93,8 +92,3 @@ IF NOT EXISTS (SELECT 1 FROM dbo.users WHERE username = 'lesedi')
 COMMIT TRANSACTION;
 GO
 
-/* Check:
-   SELECT COUNT(*) AS customers    FROM dbo.customers;     -- 10
-   SELECT COUNT(*) AS accounts     FROM dbo.accounts;      -- 15
-   SELECT COUNT(*) AS transactions FROM dbo.transactions;  -- 15
-   SELECT COUNT(*) AS users        FROM dbo.users;         -- 5 */

@@ -14,7 +14,7 @@
       <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
    </padding>
    <children>
-      <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="CSE202 Banking System" />
+      <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="OFB Banking System" />
       <Label text="Please log in" />
       <GridPane alignment="CENTER" hgap="10.0" vgap="10.0">
          <columnConstraints>

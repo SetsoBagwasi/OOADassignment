@@ -51,7 +51,7 @@ public class MainApp extends Application {
         customerController = new CustomerController(customers, users, session);
         accountController = new AccountController(customers, accounts, session);
 
-        stage.setTitle("CSE202 Banking System");
+        stage.setTitle("OFB Banking System");
         showLogin();
         stage.show();
     }
