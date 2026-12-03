@@ -41,7 +41,7 @@ public class CustomerController {
         return customer;
     }
 
-    /** Staff only. Gives an existing customer a login so they can use the system themselves. */
+    // staff making login for customer//
     public User createCustomerLogin(int customerId, String username, String password) {
         session.requireStaff();
         try {

@@ -8,9 +8,6 @@ import java.math.BigDecimal;
  
 public interface Withdrawable {
 
-    
-     // Removes money from the account @return true if the withdrawal went through, false if the balance is too low//
-     @throws IllegalArgumentException 
-     
+        // Removes money from the account returns true if the withdrawal went through, false if the balance is too low//
     boolean withdraw(BigDecimal amount);
 }

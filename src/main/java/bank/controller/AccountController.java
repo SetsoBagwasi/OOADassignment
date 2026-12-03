@@ -30,9 +30,9 @@ public class AccountController {
         this.session = session;
     }
 
-    // ---- Opening accounts ----
+    // Opening accounts 
 
-    /** Opens a Savings account. The opening deposit may be left blank. */
+    //Opens a Savings account.//
     public Account openSavings(int customerId, String branch, String openingDepositText) {
         Customer customer = loadCustomerFor(customerId);
         try {
@@ -45,7 +45,7 @@ public class AccountController {
         }
     }
 
-    /** Opens an Investment account. It needs an opening deposit of at least BWP 500.00. */
+    // Opens an Investment account//
     public Account openInvestment(int customerId, String branch, String openingDepositText) {
         Customer customer = loadCustomerFor(customerId);
         try {
@@ -55,7 +55,7 @@ public class AccountController {
         }
     }
 
-    /** Opens a Cheque account. Only for employed customers, so the employer's details are required. */
+    // Opens a Cheque account. //
     public Account openCheque(int customerId, String branch, String employerName, String employerAddress) {
         Customer customer = loadCustomerFor(customerId);
         try {
@@ -65,9 +65,8 @@ public class AccountController {
         }
     }
 
-    // ---- Deposits and withdrawals ----
+    // Deposits and withdrawals//
 
-    /** Deposits into any account type and returns the new balance. */
     public BigDecimal deposit(String accountNumber, String amountText) {
         Account account = loadAccount(accountNumber);
         try {
@@ -79,7 +78,7 @@ public class AccountController {
         return account.getBalance();
     }
 
-    /** Withdraws from an Investment or Cheque account and returns the new balance. */
+    
     public BigDecimal withdraw(String accountNumber, String amountText) {
         Account account = loadAccount(accountNumber);
         if (!(account instanceof Withdrawable withdrawable)) {
@@ -97,7 +96,7 @@ public class AccountController {
         return account.getBalance();
     }
 
-    // ---- Reading ----
+    // retriving account
 
     public Account getAccount(String accountNumber) {
         return loadAccount(accountNumber);
@@ -107,28 +106,28 @@ public class AccountController {
         return loadAccount(accountNumber).getBalance();
     }
 
-    /** The accounts of one customer. A customer may only ask for their own. */
+
     public List<Account> getAccountsFor(int customerId) {
         session.requireCustomerAccess(customerId);
         return accounts.findByCustomer(customerId);
     }
 
-    /** Staff only: every account in the bank. */
+    
     public List<Account> listAllAccounts() {
         session.requireStaff();
         return accounts.findAll();
     }
 
-    /** The transaction history of an account, newest first. */
+    // transaction history
     public List<Transaction> getTransactionHistory(String accountNumber) {
         List<Transaction> history = new ArrayList<>(loadAccount(accountNumber).getTransactions());
         Collections.reverse(history);
         return history;
     }
 
-    // ---- Monthly interest ----
+    // interest
 
-    /** Administrator only: pays the month's interest to every Savings and Investment account. */
+    
     public InterestRunResult payMonthlyInterest() {
         session.requireAdministrator();
         int paid = 0;
@@ -151,7 +150,7 @@ public class AccountController {
         return new InterestRunResult(paid, total);
     }
 
-    // ---- Helpers ----
+
 
     private Customer loadCustomerFor(int customerId) {
         session.requireCustomerAccess(customerId);
@@ -186,7 +185,7 @@ public class AccountController {
         }
     }
 
-    /** Turns typed text such as "250.50" into an amount. Rejects words, zero, negatives and fractions of a thebe. */
+    // turns text into integer
     static BigDecimal parseAmount(String text) {
         if (text == null || text.isBlank()) {
             throw new BankException("Enter an amount.");

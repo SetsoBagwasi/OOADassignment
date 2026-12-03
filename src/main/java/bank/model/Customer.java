@@ -48,7 +48,7 @@ public class Customer {
         }
     }
 
-    // A read-only view of the accounts a customer holds//
+    // view of the accounts a customer holds//
     public List<Account> getAccounts() {
         return Collections.unmodifiableList(accounts);
     }

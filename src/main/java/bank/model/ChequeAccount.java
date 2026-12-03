@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 
- //Cheque account,Deposits and withdrawals of any amount. Employer name and address are required.//
+ //Cheque account deposits and withdrawals of any amount employer name and address are required.//
  
 public class ChequeAccount extends Account implements Withdrawable {
 

@@ -11,10 +11,7 @@ import bank.model.Withdrawable;
 
 import java.math.BigDecimal;
 
-/**
- * Console demo of the core model (no GUI or database yet).
- * Run it to see deposits, withdrawals, the Savings rule and the monthly interest run.
- */
+// implements the core model//
 public class ConsoleDemo {
 
     public static void main(String[] args) {
